@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# generated photo bundle (fetched by scripts/fetch-images.mjs)
+js/images-1.js
+js/images-2.js
+js/images-3.js

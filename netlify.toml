@@ -1,0 +1,11 @@
+[build]
+  command = "node scripts/fetch-images.mjs"
+  publish = "."
+
+# The photo bundle (js/images-*.js) is fetched at build time by
+# scripts/fetch-images.mjs; everything else is plain static hosting.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"

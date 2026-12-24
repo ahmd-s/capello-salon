@@ -1,0 +1,9 @@
+{
+  "name": "capello-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capello Salons & Spa — upgraded static site (Nagpur). No framework, no dependencies.",
+  "scripts": {
+    "build": "node scripts/fetch-images.mjs"
+  }
+}

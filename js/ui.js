@@ -41,16 +41,20 @@ function renderHeader(active) {
         ${NAV.map(n => `<a href="${n.href}" data-active="${n.href === active}" class="u-sweep">${n.label}</a>`).join("")}
       </nav>
       <div class="header-actions">
-        <a href="#/book" class="btn" style="display:none" data-show="sm">Book a salon</a>
+        <a href="#/book" class="btn">Book a salon</a>
         <button class="burger" id="burger" aria-label="Open menu">${icon("menu", 22)}</button>
       </div>
     </div>
   </header>
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <button class="drawer-close" id="drawerClose" aria-label="Close menu">${icon("x", 22)}</button>
-    ${NAV.map(n => `<a href="${n.href}" data-active="${n.href === active}">${n.label}</a>`).join("")}
-    <a href="#/book">Book a salon</a>
-    <a class="drawer-tel" href="tel:${SITE.centralPhoneRaw}">${icon("phone", 16)} ${SITE.centralPhones[0]}</a>
+    <nav aria-label="Mobile">
+      ${NAV.map((n, i) => `<a href="${n.href}" data-active="${n.href === active}" style="transition-delay:${(i * 0.06).toFixed(2)}s">${n.label}</a>`).join("")}
+    </nav>
+    <div class="drawer-foot">
+      <a href="#/book" class="btn btn-block">Book an appointment</a>
+      <a class="drawer-tel" href="tel:919607793777">${icon("phone", 14)} +91 96077 93777</a>
+    </div>
   </div>`;
 }
 
@@ -117,8 +121,8 @@ function mapsUrl(b) {
 function branchCard(b) {
   const rate = b.rating ? ratingBadge(b, true) : "";
   const cta = b.bookingKind === "dingg"
-    ? `<a class="btn" href="${b.bookingUrl}" target="_blank" rel="noopener noreferrer">Book online ${icon("arrowUpRight", 13)}</a><a class="btn btn-ghost" href="#/salons/${b.slug}">Details</a>`
-    : `<a class="btn" href="#/book?salon=${b.slug}">Book</a><a class="btn btn-ghost" href="#/salons/${b.slug}">Details</a>`;
+    ? `<a class="btn" href="${b.bookingUrl}" target="_blank" rel="noopener noreferrer">Book online ${icon("arrowUpRight", 13)}</a><a class="btn btn-soft" href="#/salons/${b.slug}">Details</a>`
+    : `<a class="btn" href="#/book?salon=${b.slug}">Book</a><a class="btn btn-soft" href="#/salons/${b.slug}">Details</a>`;
   return `<li class="card branch-card reveal">
     <a href="#/salons/${b.slug}" class="bc-media" aria-label="Open ${b.displayName || b.name}">
       <img class="img-grade" loading="lazy" src="${b.image}" alt="${b.displayName || b.name}">
@@ -136,9 +140,9 @@ function branchCard(b) {
 
 function secHead(num, kicker, title, actionHtml = "") {
   return `<div class="sec-head reveal">
-    <div>
-      <span class="kicker eyebrow">${num ? num + " — " : ""}${kicker}</span>
-      <h2 class="display-lg">${title}</h2>
+    <div class="sec-main">
+      <p class="sec-eyebrow eyebrow">${num ? `<span class="idx">${num}</span>` : ""}${kicker}</p>
+      <h2 class="display-xl">${title}</h2>
     </div>
     ${actionHtml ? `<div>${actionHtml}</div>` : ""}
   </div>`;
@@ -169,5 +173,5 @@ function observeReveals(root) {
     es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
     { threshold: .08 }
   ));
-  (root || document).querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+  (root || document).querySelectorAll(".reveal:not(.in), .line-mask:not(.in), .rule-h:not(.in)").forEach(el => io.observe(el));
 }

@@ -44,6 +44,13 @@ function route() {
     }
   }
 
+  /* fade-up entrance on every navigation after the first paint */
+  if (route._booted) {
+    const el = main.firstElementChild;
+    if (el) { el.classList.remove("route-enter"); void el.offsetWidth; el.classList.add("route-enter"); }
+  }
+  route._booted = true;
+
   // header active state
   document.querySelectorAll(".nav-links a, .mobile-drawer a").forEach(a => {
     const href = a.getAttribute("href");
@@ -54,6 +61,12 @@ function route() {
   if (key === "book" && location.hash.includes("?salon=")) {
     const s = location.hash.split("?salon=")[1].split("&")[0];
     setTimeout(() => bkPickSalon(s), 60);
+  }
+
+  // deep link: #/book?service=<combo-id | craft-id>
+  if (key === "book" && location.hash.includes("?service=")) {
+    const sv = decodeURIComponent(location.hash.split("?service=")[1].split("&")[0]);
+    setTimeout(() => bkPickService(sv), 60);
   }
 
   window.scrollTo({ top: 0, behavior: "instant" });

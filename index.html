@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* brand intro veil — solid ink cover from first paint until the
+       intro splash starts (or immediately if already seen / reduced motion) */
+    try {
+      if (!sessionStorage.getItem('capello-intro-seen') &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var d = document.documentElement;
+        d.setAttribute('data-intro-veil', '');
+        setTimeout(function () { d.removeAttribute('data-intro-veil'); }, 5000);
+      }
+    } catch (e) {}
+  </script>
   <title>Capello Salons & Spa — Redefine Your Style | Nagpur</title>
   <meta name="description" content="One of Central India's biggest chains of salons & academy. Twelve salons across Nagpur & Gadchiroli — including three Capello Reserve premium suites — the Capello Salon Academy (since 2016) and Keramelon, our own haircare line. Hair, skin, nail, makeup, spa.">
   <meta name="keywords" content="Capello salon Nagpur, Capello Salons and Spa, Capello Reserve, Capello Salon Academy, Keramelon, salon in Nagpur, best salon Nagpur, bridal makeup Nagpur, hair spa Nagpur, salon Gadchiroli">
@@ -19,6 +31,45 @@
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
+
+  <div id="intro" class="grain" role="dialog" aria-label="Capello brand introduction">
+    <div class="intro-center">
+      <div class="intro-col">
+        <span class="intro-line" aria-hidden="true"></span>
+        <div class="intro-mark">
+          <span class="im-red">capello</span><span class="im-reg" aria-hidden="true">&reg;</span><span class="im-bar" aria-hidden="true"></span><span class="im-rest">sal<span style="position:relative;display:inline-block">o<svg class="intro-o" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M 14 82 C 36 72, 64 38, 90 20" fill="none" stroke="var(--red)" stroke-width="8" stroke-linecap="round"/></svg></span>n</span>
+        </div>
+        <p class="intro-tagline">redefine your style</p>
+      </div>
+    </div>
+    <button class="intro-skip" type="button">Skip intro &rarr;</button>
+  </div>
+  <script>
+    /* intro driver — mirrors the original timings (1.7s show, 1.05s fade) */
+    (function () {
+      var el = document.getElementById('intro');
+      if (!el) return;
+      var d = document.documentElement, seen = false;
+      try { seen = sessionStorage.getItem('capello-intro-seen') === 'seen'; } catch (e) {}
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function clearVeil() { try { d.removeAttribute('data-intro-veil'); } catch (e) {} }
+      function finish() {
+        if (el.dataset.done) return;
+        el.dataset.done = '1';
+        el.classList.remove('play'); el.classList.add('done');
+        document.body.classList.remove('intro-lock');
+        try { sessionStorage.setItem('capello-intro-seen', 'seen'); } catch (e) {}
+        setTimeout(function () { el.remove(); }, 1200);
+      }
+      if (seen || rm) { clearVeil(); el.remove(); return; }
+      document.body.classList.add('intro-lock');
+      requestAnimationFrame(function () { clearVeil(); el.classList.add('play'); });
+      setTimeout(finish, 1700);
+      setTimeout(finish, 4000);
+      el.querySelector('.intro-skip').addEventListener('click', finish);
+    })();
+  </script>
+
   <div id="headerMount"></div>
   <main id="app"></main>
   <div id="footerMount"></div>

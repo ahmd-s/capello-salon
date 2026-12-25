@@ -127,6 +127,26 @@ function bkPickSvc(s) {
   setTimeout(() => bkGo(3), 160);
 }
 
+/* deep links: #/book?service=<combo-id or craft-id> */
+const BK_SVC_MAP = {
+  hair: "Haircut & styling", colour: "Colour", treatments: "Keratin / Botox / Smoothening",
+  spa: "Hair spa & scalp", skin: "Facial / skin", "hands-feet": "Manicure / pedicure / nails",
+  grooming: "Men's grooming", bridal: "Bridal & occasion makeup",
+};
+
+function bkPickService(id) {
+  const combo = typeof COMBOS !== "undefined" && COMBOS.find(c => c.id === id);
+  const label = combo
+    ? `Combo ritual — ${combo.name} (${priceFmt(combo.price)} · ${combo.duration})`
+    : BK_SVC_MAP[id];
+  if (!label) return;
+  bk.svc = label;
+  document.getElementById("sumSvc").textContent = label;
+  if (BK_SVC_OPTIONS.includes(label)) {
+    document.querySelectorAll("#bkSvcs .bk-opt").forEach(o => o.toggleAttribute("data-active", o.dataset.svc === label));
+  }
+}
+
 function bkSyncWhen() {
   const d = document.getElementById("bk-date").value;
   const t = document.getElementById("bk-time").value;

@@ -16,11 +16,11 @@ function renderAcademy() {
     </div>
 
     <div class="section-tight"><div class="shell">
-      <div class="stat-grid reveal">
-        <div class="stat"><b>18<span class="stat-red">+</span></b><span>batches welcomed at the academy</span></div>
-        <div class="stat"><b>2016</b><span>training from our Gokulpeth campus</span></div>
-        <div class="stat"><b>4.6<span class="stat-red">★</span></b><span>JustDial rating from 248 reviews</span></div>
-        <div class="stat"><b>12</b><span>salons where skills become careers</span></div>
+      <div class="stat-grid c4 reveal">
+        <div class="stat"><b>18+</b><span class="stat-label">Batches</span><span>welcomed at the academy</span></div>
+        <div class="stat"><b>2016</b><span class="stat-label">Since</span><span>training from our Gokulpeth campus</span></div>
+        <div class="stat"><b>4.6★</b><span class="stat-label">Rating</span><span>JustDial rating from 248 reviews</span></div>
+        <div class="stat"><b>12</b><span class="stat-label">Salons</span><span>where skills become careers</span></div>
       </div>
     </div></div>
 
